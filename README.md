@@ -97,6 +97,28 @@ method(X) ::-
     <=state(X).               % replace stored state
 ```
 
+## Temporary instances
+
+An instance that is destroyed (`~ Inst`) leaves its context behind. For
+instances that come and go, create the instance in a temporary context.
+Its destructor then hands the context back to the system, which removes
+it:
+
+```prolog
+set_module(Inst:class(temporary)),   % before anything else refers to Inst
+Inst:newinstance(person),
+Inst:set_name(alice),
+~ Inst.
+```
+
+A clause cannot name a temporary context: `tmp1:get_age(Age)` is refused
+when the clause is compiled. Refer to the instance through a variable,
+as above.
+
+On SWI-Prolog 11, set the Prolog flag `gc_code` to `module`. With the
+default setting the system removes the clauses of the instance, but
+keeps the rest of the context.
+
 ## Origin
 
 `context.pl` was extracted from the
